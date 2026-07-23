@@ -1,0 +1,86 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+import FadeIn from "./FadeIn";
+import aboutImg from "@/about-1.png";
+
+const STATS = [
+  "H1 WAM ✓",
+  "5 projects shipped",
+  "485 visa ✓",
+  "Claude Code 101 certified",
+];
+
+export default function About() {
+  return (
+    <section id="about" className="grain relative overflow-hidden bg-warm-white px-6 py-24 sm:px-10 sm:py-32">
+      <div className="mx-auto max-w-6xl">
+        <FadeIn>
+          <p className="font-hand text-3xl text-hot-pink sm:text-4xl">
+            hi, since you&apos;re new here
+          </p>
+        </FadeIn>
+
+        <div className="mt-10 grid grid-cols-1 gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
+          {/* Left: pull-quote + bio + stats */}
+          <div>
+            <FadeIn delay={0.1}>
+              <p className="font-display text-3xl italic leading-[1.15] text-ink sm:text-4xl lg:text-[2.75rem]">
+                &ldquo;I build things that actually ship. Sometimes they even
+                work the first time.&rdquo;
+              </p>
+            </FadeIn>
+
+            <FadeIn delay={0.2}>
+              <p className="mt-8 max-w-xl font-body text-base leading-relaxed text-ink/70 sm:text-lg">
+                I&apos;m a final-year Computer Science student at the
+                University of Melbourne, building AI products and SaaS
+                platforms that people actually use. eJPT certified, student
+                founder, and generally happiest when I&apos;m shipping
+                something new.
+              </p>
+            </FadeIn>
+
+            <FadeIn delay={0.3}>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {STATS.map((stat) => (
+                  <span
+                    key={stat}
+                    className="inline-flex items-center rounded-full border border-hot-pink px-4 py-1.5 font-body text-xs text-ink sm:text-sm"
+                  >
+                    {stat}
+                  </span>
+                ))}
+              </div>
+            </FadeIn>
+          </div>
+
+          {/* Right: polaroid photo */}
+          <FadeIn delay={0.25} className="mx-auto w-full max-w-[320px] lg:max-w-none">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, rotate: 0 }}
+              whileInView={{ opacity: 1, scale: 1, rotate: -3 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="relative mx-auto w-full max-w-[320px] bg-warm-white p-3 pb-12 shadow-[0_20px_45px_-15px_rgba(13,13,13,0.35)] sm:max-w-[360px] sm:p-4 sm:pb-16"
+            >
+              <div className="relative aspect-square w-full overflow-hidden bg-cream">
+                <Image
+                  src={aboutImg}
+                  alt="Meidelline Surya smiling"
+                  fill
+                  sizes="(min-width: 640px) 360px, 320px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <p className="absolute bottom-3 left-0 w-full rotate-1 text-center font-hand text-lg text-ink sm:bottom-4 sm:text-xl">
+                building things that actually ship ✦
+              </p>
+            </motion.div>
+          </FadeIn>
+        </div>
+      </div>
+    </section>
+  );
+}
