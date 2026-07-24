@@ -12,7 +12,7 @@ type Project = {
 const VIRA: Project = {
   name: "VIRA",
   desc: "brands post campaigns, creators apply, AI ranks fit over fame",
-  url: "https://vira-search.vercel.app",
+  url: "https://www.viraesearch.com/",
   stack: ["Next.js", "Supabase", "Groq LLaMA 70B", "Stripe"],
 };
 
@@ -40,7 +40,7 @@ const PORTFOLIO_LIVE: Project = {
 const CYBERRISK_AI: Project = {
   name: "CyberRisk AI",
   desc: "deterministic scoring + LLM explanations for non-technical teams",
-  url: "https://github.com/MeidellineSurya/cyberrisk-ai",
+  url: "https://github.com/MeidellineSurya/cyber-risk-app",
   stack: ["Next.js", "Supabase", "Groq", "TypeScript"],
 };
 

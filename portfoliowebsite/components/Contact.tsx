@@ -9,7 +9,7 @@ const LINKS = [
   { label: "meidellinesurya@gmail.com", href: "mailto:meidellinesurya@gmail.com", rotate: -2 },
   { label: "github.com/MeidellineSurya", href: "https://github.com/MeidellineSurya", rotate: 1.5 },
   { label: "linkedin.com/in/meidellinesurya", href: "https://linkedin.com/in/meidellinesurya", rotate: -1.5 },
-  { label: "vira-search.vercel.app", href: "https://vira-search.vercel.app", rotate: 2 },
+  { label: "viraesearch.com/", href: "https://www.viraesearch.com/", rotate: 2 },
 ];
 
 function DuotonePhoto({ className }: { className?: string }) {

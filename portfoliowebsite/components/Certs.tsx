@@ -1,16 +1,27 @@
 "use client";
 
+import Image, { type StaticImageData } from "next/image";
 import { motion } from "framer-motion";
 import FadeIn from "./FadeIn";
+import claudeCodeImg from "@/claude-code-101.png";
+import ejptImg from "@/ejpt.jpeg";
+import aiFluencyImg from "@/ai-fluency.jpeg";
+import privacyImg from "@/privacy-in-practice.jpeg";
 
-const CERTS = [
-  { name: "Claude Code 101", issuer: "Anthropic", rotate: -4 },
-  { name: "eJPT", issuer: "Junior Penetration Tester", rotate: 3 },
-  { name: "AI Fluency", issuer: "", rotate: -2 },
+const CERTS: {
+  name: string;
+  issuer: string;
+  rotate: number;
+  image: StaticImageData;
+}[] = [
+  { name: "Claude Code 101", issuer: "Anthropic", rotate: -4, image: claudeCodeImg },
+  { name: "eJPT", issuer: "Junior Penetration Tester", rotate: 3, image: ejptImg },
+  { name: "AI Fluency", issuer: "", rotate: -2, image: aiFluencyImg },
   {
     name: "Privacy in Practice",
     issuer: "Office of the Australian Information Commissioner",
     rotate: 4,
+    image: privacyImg,
   },
 ];
 
@@ -46,10 +57,19 @@ export default function Certs() {
                 whileInView={{ opacity: 1, scale: 1, rotate: cert.rotate }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="w-[200px] bg-warm-white p-3 pb-6 shadow-[0_16px_35px_-12px_rgba(13,13,13,0.3)]"
+                className="w-[220px] bg-warm-white p-3 pb-6 shadow-[0_16px_35px_-12px_rgba(13,13,13,0.3)] sm:w-[240px]"
               >
-                <div className="relative flex aspect-square w-full items-center justify-center bg-cream">
-                  <StarDoodle className="h-16 w-16" />
+                <div className="relative aspect-[4/3] w-full">
+                  <div className="absolute inset-0 overflow-hidden bg-cream">
+                    <Image
+                      src={cert.image}
+                      alt={`${cert.name} certificate`}
+                      fill
+                      sizes="240px"
+                      className="object-contain"
+                    />
+                  </div>
+                  <StarDoodle className="absolute -right-2 -top-2 h-7 w-7 drop-shadow-sm" />
                 </div>
                 <p className="mt-4 text-center font-display text-lg font-bold leading-tight text-ink">
                   {cert.name}
