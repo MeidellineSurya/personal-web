@@ -1,0 +1,64 @@
+"use client";
+
+import { motion } from "framer-motion";
+import FadeIn from "./FadeIn";
+
+const CERTS = [
+  { name: "Claude Code 101", issuer: "Anthropic", rotate: -4 },
+  { name: "eJPT", issuer: "Junior Penetration Tester", rotate: 3 },
+  { name: "AI Fluency", issuer: "", rotate: -2 },
+];
+
+function StarDoodle({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} fill="none" aria-hidden>
+      <path
+        d="M20 2L23.5 15.5L37 20L23.5 24.5L20 38L16.5 24.5L3 20L16.5 15.5L20 2Z"
+        fill="#FF2D8B"
+      />
+    </svg>
+  );
+}
+
+export default function Certs() {
+  return (
+    <section
+      id="certs"
+      className="grain relative overflow-hidden bg-warm-white px-6 py-24 sm:px-10 sm:py-32"
+    >
+      <div className="mx-auto max-w-5xl">
+        <FadeIn>
+          <p className="font-hand text-3xl text-hot-pink sm:text-4xl">
+            proof of work
+          </p>
+        </FadeIn>
+
+        <div className="mt-16 flex flex-wrap justify-center gap-10 sm:justify-start sm:gap-12">
+          {CERTS.map((cert, i) => (
+            <FadeIn key={cert.name} delay={i * 0.1}>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.92, rotate: 0 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: cert.rotate }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="w-[200px] bg-warm-white p-3 pb-6 shadow-[0_16px_35px_-12px_rgba(13,13,13,0.3)]"
+              >
+                <div className="relative flex aspect-square w-full items-center justify-center bg-cream">
+                  <StarDoodle className="h-16 w-16" />
+                </div>
+                <p className="mt-4 text-center font-display text-lg font-bold leading-tight text-ink">
+                  {cert.name}
+                </p>
+                {cert.issuer && (
+                  <p className="mt-1 text-center font-body text-xs text-ink/60">
+                    {cert.issuer}
+                  </p>
+                )}
+              </motion.div>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
