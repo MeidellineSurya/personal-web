@@ -7,6 +7,11 @@ const CERTS = [
   { name: "Claude Code 101", issuer: "Anthropic", rotate: -4 },
   { name: "eJPT", issuer: "Junior Penetration Tester", rotate: 3 },
   { name: "AI Fluency", issuer: "", rotate: -2 },
+  {
+    name: "Privacy in Practice",
+    issuer: "Office of the Australian Information Commissioner",
+    rotate: 4,
+  },
 ];
 
 function StarDoodle({ className }: { className?: string }) {
@@ -33,7 +38,7 @@ export default function Certs() {
           </p>
         </FadeIn>
 
-        <div className="mt-16 flex flex-wrap justify-center gap-10 sm:justify-start sm:gap-12">
+        <div className="mt-16 flex flex-wrap items-start justify-center gap-10 sm:justify-start sm:gap-12">
           {CERTS.map((cert, i) => (
             <FadeIn key={cert.name} delay={i * 0.1}>
               <motion.div
