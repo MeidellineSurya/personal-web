@@ -16,6 +16,13 @@ const VIRA: Project = {
   stack: ["Next.js", "Supabase", "Groq LLaMA 70B", "Stripe"],
 };
 
+const DEWBETTER: Project = {
+  name: "DewBetter",
+  desc: "snap a skincare label, get cited flags, let a local agent plan your week",
+  url: "https://github.com/MeidellineSurya/DewBetter",
+  stack: ["React Native", "FastAPI", "Ollama", "QLoRA"],
+};
+
 const SECURITY_COPILOT: Project = {
   name: "Security Analyst Copilot",
   desc: "4-tool LLM agent loop, AWS Security Hub, 24hr automated monitoring",
@@ -212,21 +219,25 @@ export default function Projects() {
             <ViraCard />
           </FadeIn>
 
+          <FadeIn delay={0.1}>
+            <CardB project={DEWBETTER} number="02" />
+          </FadeIn>
+
           <div className="flex flex-col gap-4 lg:flex-row">
-            <FadeIn delay={0.1} className="lg:w-[55%]">
-              <CardA project={SECURITY_COPILOT} number="02" />
+            <FadeIn delay={0.2} className="lg:w-[55%]">
+              <CardA project={SECURITY_COPILOT} number="03" />
             </FadeIn>
-            <FadeIn delay={0.2} className="lg:w-[45%]">
-              <CardB project={SQL_ASSISTANT} number="03" />
+            <FadeIn delay={0.3} className="lg:w-[45%]">
+              <CardB project={SQL_ASSISTANT} number="04" />
             </FadeIn>
           </div>
 
           <div className="flex flex-col gap-4 lg:flex-row">
-            <FadeIn delay={0.3} className="lg:w-[45%]">
-              <CardA project={PORTFOLIO_LIVE} number="04" />
+            <FadeIn delay={0.4} className="lg:w-[45%]">
+              <CardA project={PORTFOLIO_LIVE} number="05" />
             </FadeIn>
-            <FadeIn delay={0.4} className="lg:w-[55%]">
-              <CardB project={CYBERRISK_AI} number="05" />
+            <FadeIn delay={0.5} className="lg:w-[55%]">
+              <CardB project={CYBERRISK_AI} number="06" />
             </FadeIn>
           </div>
         </div>
