@@ -7,9 +7,9 @@ import aboutImg from "@/about-1.png";
 
 const STATS = [
   "H1 WAM ✓",
-  "7 projects shipped",
-  "485 visa ✓",
-  "Claude Code 101 certified",
+  "350+ creators on VIRA",
+  "692 tests in CI",
+  "full working rights in AU ✓",
 ];
 
 export default function About() {
@@ -34,11 +34,14 @@ export default function About() {
 
             <FadeIn delay={0.2}>
               <p className="mt-8 max-w-xl font-body text-base leading-relaxed text-ink/70 sm:text-lg">
-                I&apos;m a final-year Computer Science student at the
+                I&apos;m a Computing and Software Systems graduate from the
                 University of Melbourne, building AI products and SaaS
-                platforms that people actually use. eJPT certified, student
-                founder, and generally happiest when I&apos;m shipping
-                something new.
+                platforms that people actually use. I founded VIRA and launched
+                it through the Enactus ENaccelerator, then stayed on to design
+                its curriculum and mentor 15 student founders. Before that, I
+                scoped a roadmap for a non-profit client with MTech Consulting
+                Club. eJPT certified, and generally happiest when I&apos;m
+                shipping something new.
               </p>
             </FadeIn>
 

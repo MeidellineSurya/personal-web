@@ -118,7 +118,7 @@ export default function Hero() {
               initial="hidden"
               animate="show"
               aria-label={NAME}
-              className="block font-display font-black leading-[0.82] tracking-tight text-ink pl-6 text-[clamp(5rem,13vw,7rem)] sm:pl-10 sm:text-[clamp(6rem,15vw,10rem)] lg:whitespace-nowrap lg:pl-[40px] lg:text-[clamp(6rem,15vw,13rem)] lg:tracking-[-0.05em]"
+              className="block whitespace-nowrap font-display font-black leading-[0.82] tracking-tight text-ink pl-6 text-[14vw] sm:pl-10 sm:text-[14.5vw] lg:pl-[40px] lg:text-[clamp(6rem,15vw,13rem)] lg:tracking-[-0.05em]"
             >
               {NAME.split("").map((letter, i) => (
                 <span key={i} className="inline-block overflow-hidden align-bottom">
@@ -185,13 +185,13 @@ export default function Hero() {
         <div className="relative z-[5] mt-8 max-w-[320px] flex flex-col items-start gap-3 pl-6 sm:pl-10 lg:pl-[40px]">
           <div className="relative flex items-center gap-2">
             <p className="font-hand text-2xl text-hot-pink sm:text-3xl">
-              cs student. ai builder. founder.
+              full-stack &amp; ai&nbsp;engineer.
             </p>
             <ArrowDoodle className="mt-6 hidden h-10 w-16 -rotate-3 text-ink sm:block" />
           </div>
           <p className="font-body text-sm text-ink/70 sm:text-base">
-            final-year CS @ University of Melbourne — building AI products
-            that actually ship.
+            CS grad @ University of Melbourne — I build AI features end to
+            end, and measure whether they actually help.
           </p>
         </div>
       </div>

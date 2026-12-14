@@ -7,13 +7,16 @@ type Project = {
   desc: string;
   url: string;
   stack: string[];
+  /** One measured result, shown under the summary. Only for projects with real numbers. */
+  proof?: string;
 };
 
 const VIRA: Project = {
   name: "VIRA",
   desc: "brands post campaigns, creators apply, AI ranks fit over fame",
   url: "https://www.viraesearch.com/",
-  stack: ["Next.js", "Supabase", "Groq LLaMA 70B", "Stripe"],
+  stack: ["Next.js", "Supabase", "Groq Llama 70B", "Stripe"],
+  proof: "350+ creators · 80 req/s at 19 ms median",
 };
 
 const DEWBETTER: Project = {
@@ -21,6 +24,7 @@ const DEWBETTER: Project = {
   desc: "snap a skincare label, get cited flags, let a local agent plan your week",
   url: "https://github.com/MeidellineSurya/DewBetter",
   stack: ["React Native", "FastAPI", "Ollama", "QLoRA"],
+  proof: "QLoRA: ingredient F1 0.646 → 0.752 · 692 tests in CI",
 };
 
 const MPOWERED: Project = {
@@ -28,6 +32,7 @@ const MPOWERED: Project = {
   desc: "team capstone for MHA: track pain, prep appointments, loop in carers",
   url: "https://mpowered-demo.expo.app",
   stack: ["React Native", "TypeScript", "Supabase", "WCAG"],
+  proof: "120+ commits · closed a privilege-escalation bug",
 };
 
 const SECURITY_COPILOT: Project = {
@@ -57,6 +62,15 @@ const CYBERRISK_AI: Project = {
   url: "https://github.com/MeidellineSurya/cyber-risk-app",
   stack: ["Next.js", "Supabase", "Groq", "TypeScript"],
 };
+
+function Proof({ text, className }: { text?: string; className: string }) {
+  if (!text) return null;
+  return (
+    <p className={`mt-3 font-body text-[13px] font-semibold ${className}`}>
+      <span className="text-hot-pink">✦</span> {text}
+    </p>
+  );
+}
 
 function CreamPills({ stack }: { stack: string[] }) {
   return (
@@ -124,6 +138,7 @@ function ViraCard() {
           <p className="mt-4 max-w-sm font-body text-sm text-ink/70 sm:text-base">
             {VIRA.desc}
           </p>
+          <Proof text={VIRA.proof} className="text-ink" />
         </div>
         <CreamPills stack={VIRA.stack} />
       </div>
@@ -142,7 +157,7 @@ function CardA({ project, number }: { project: Project; number: string }) {
       target="_blank"
       rel="noopener noreferrer"
       data-cursor-hover
-      className="group relative flex h-[220px] w-full flex-col justify-between overflow-hidden rounded-[4px] border-t-[1.5px] border-r-[1.5px] border-b-[1.5px] border-l-[4px] border-ink border-l-hot-pink bg-cream p-6 transition-transform duration-300 ease-out hover:-translate-y-1.5 sm:p-8"
+      className="group relative flex h-full min-h-[220px] w-full flex-col justify-between overflow-hidden rounded-[4px] border-t-[1.5px] border-r-[1.5px] border-b-[1.5px] border-l-[4px] border-ink border-l-hot-pink bg-cream p-6 transition-transform duration-300 ease-out hover:-translate-y-1.5 sm:p-8"
     >
       <span
         aria-hidden
@@ -156,6 +171,7 @@ function CardA({ project, number }: { project: Project; number: string }) {
           {project.name}
         </h3>
         <p className="mt-2 font-body text-sm text-ink/70">{project.desc}</p>
+        <Proof text={project.proof} className="text-ink" />
       </div>
 
       <div className="relative z-10 flex flex-wrap items-end justify-between gap-3">
@@ -177,7 +193,7 @@ function CardB({ project, number }: { project: Project; number: string }) {
       target="_blank"
       rel="noopener noreferrer"
       data-cursor-hover
-      className="group relative flex h-[220px] w-full flex-col justify-between overflow-hidden rounded-[4px] border-[1.5px] border-ink bg-ink p-6 transition-transform duration-300 ease-out hover:-translate-y-1.5 sm:p-8"
+      className="group relative flex h-full min-h-[220px] w-full flex-col justify-between overflow-hidden rounded-[4px] border-[1.5px] border-ink bg-ink p-6 transition-transform duration-300 ease-out hover:-translate-y-1.5 sm:p-8"
     >
       <span
         aria-hidden
@@ -191,6 +207,7 @@ function CardB({ project, number }: { project: Project; number: string }) {
           {project.name}
         </h3>
         <p className="mt-2 font-body text-sm text-[#888]">{project.desc}</p>
+        <Proof text={project.proof} className="text-warm-white" />
       </div>
 
       <div className="flex flex-wrap items-end justify-between gap-3">

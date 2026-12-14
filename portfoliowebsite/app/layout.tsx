@@ -25,9 +25,9 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Meidelline Surya — CS Student & AI Builder",
+  title: "Meidelline Surya — Full-Stack & AI Engineer",
   description:
-    "Final-year Computer Science student at the University of Melbourne who builds AI products. Portfolio of shipped projects, experience, and skills.",
+    "Full-stack and AI engineer who builds AI features end to end and measures whether they actually help. Computing and Software Systems graduate, University of Melbourne.",
 };
 
 export default function RootLayout({

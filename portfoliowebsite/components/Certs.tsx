@@ -7,6 +7,7 @@ import claudeCodeImg from "@/claude-code-101.png";
 import ejptImg from "@/ejpt.jpeg";
 import aiFluencyImg from "@/ai-fluency.jpeg";
 import privacyImg from "@/privacy-in-practice.jpeg";
+import ibmCyberImg from "@/ibm-cybersecurity-fundamentals.png";
 
 const CERTS: {
   name: string;
@@ -15,13 +16,19 @@ const CERTS: {
   image: StaticImageData;
 }[] = [
   { name: "Claude Code 101", issuer: "Anthropic", rotate: -4, image: claudeCodeImg },
-  { name: "eJPT", issuer: "Junior Penetration Tester", rotate: 3, image: ejptImg },
-  { name: "AI Fluency", issuer: "", rotate: -2, image: aiFluencyImg },
+  { name: "eJPT", issuer: "INE Security", rotate: 3, image: ejptImg },
+  { name: "AI Fluency", issuer: "Anthropic", rotate: -2, image: aiFluencyImg },
   {
     name: "Privacy in Practice",
     issuer: "Office of the Australian Information Commissioner",
     rotate: 4,
     image: privacyImg,
+  },
+  {
+    name: "Cybersecurity Fundamentals",
+    issuer: "IBM SkillsBuild",
+    rotate: -3,
+    image: ibmCyberImg,
   },
 ];
 

@@ -74,7 +74,7 @@ export default function Contact() {
 
         <FadeIn delay={0.15}>
           <p className="relative z-[5] mt-12 max-w-sm font-hand text-xl text-hot-pink sm:mt-8 sm:text-2xl">
-            always open to internships, collabs &amp; cool projects ✦
+            always open to new roles, collabs &amp; cool projects&nbsp;✦
           </p>
         </FadeIn>
 
