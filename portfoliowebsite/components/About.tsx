@@ -6,10 +6,10 @@ import FadeIn from "./FadeIn";
 import aboutImg from "@/about-1.png";
 
 const STATS = [
-  "H1 WAM ✓",
-  "350+ creators on VIRA",
-  "692 tests in CI",
-  "full working rights in AU ✓",
+  { value: "H1 WAM", label: "University of Melbourne" },
+  { value: "7", label: "projects shipped" },
+  { value: "692", label: "DewBetter tests in CI" },
+  { value: "Full", label: "working rights in AU" },
 ];
 
 export default function About() {
@@ -23,7 +23,7 @@ export default function About() {
         </FadeIn>
 
         <div className="mt-10 grid grid-cols-1 gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
-          {/* Left: pull-quote + bio + stats */}
+          {/* Left: pull-quote + bio */}
           <div>
             <FadeIn delay={0.1}>
               <p className="font-display text-3xl italic leading-[1.15] text-ink sm:text-4xl lg:text-[2.75rem]">
@@ -43,19 +43,6 @@ export default function About() {
                 Club. eJPT certified, and generally happiest when I&apos;m
                 shipping something new.
               </p>
-            </FadeIn>
-
-            <FadeIn delay={0.3}>
-              <div className="mt-8 flex flex-wrap gap-3">
-                {STATS.map((stat) => (
-                  <span
-                    key={stat}
-                    className="inline-flex items-center rounded-full border border-hot-pink px-4 py-1.5 font-body text-xs text-ink sm:text-sm"
-                  >
-                    {stat}
-                  </span>
-                ))}
-              </div>
             </FadeIn>
           </div>
 
@@ -83,6 +70,22 @@ export default function About() {
             </motion.div>
           </FadeIn>
         </div>
+
+        {/* Stats bar */}
+        <FadeIn delay={0.1}>
+          <ul className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-y border-ink/10 py-7 sm:mt-20 lg:grid-cols-4">
+            {STATS.map(({ value, label }) => (
+              <li key={label}>
+                <p className="font-display text-3xl font-medium leading-none text-ink sm:text-4xl">
+                  {value}
+                </p>
+                <p className="mt-2.5 font-body text-[10px] uppercase leading-snug tracking-[0.16em] text-balance text-ink/55 sm:text-[11px]">
+                  {label}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </FadeIn>
       </div>
     </section>
   );
