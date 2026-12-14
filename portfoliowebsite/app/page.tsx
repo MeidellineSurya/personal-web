@@ -4,6 +4,7 @@ import About from "@/components/About";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Certs from "@/components/Certs";
+import Family from "@/components/Family";
 import Contact from "@/components/Contact";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
         <Projects />
         <Skills />
         <Certs />
+        <Family />
         <Contact />
       </main>
     </>
