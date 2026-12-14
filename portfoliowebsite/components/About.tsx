@@ -7,7 +7,7 @@ import aboutImg from "@/about-1.png";
 
 const STATS = [
   "H1 WAM ✓",
-  "6 projects shipped",
+  "7 projects shipped",
   "485 visa ✓",
   "Claude Code 101 certified",
 ];
