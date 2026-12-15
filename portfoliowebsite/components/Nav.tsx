@@ -1,20 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 
 const LINKS = [
   { href: "#about", label: "about" },
   { href: "#work", label: "work" },
+  { href: "#experience", label: "experience" },
   { href: "#contact", label: "contact" },
 ];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  /** id of the section currently in view; only sections with a link light one up. */
+  const [active, setActive] = useState("");
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main > section"));
+    const onScroll = () => {
+      setScrolled(window.scrollY > 50);
+      let current = "";
+      for (const s of sections) if (s.getBoundingClientRect().top < window.innerHeight * 0.45) current = s.id;
+      setActive(current);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -45,6 +56,12 @@ export default function Nav() {
           transition={{ duration: 0.3 }}
           style={{ backdropFilter: scrolled ? "blur(12px)" : "none" }}
         />
+        {/* Reading progress */}
+        <motion.div
+          aria-hidden
+          className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-hot-pink"
+          style={{ scaleX: progress }}
+        />
         <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-5 sm:px-10">
           <a
             href="#top"
@@ -55,17 +72,28 @@ export default function Nav() {
           </a>
 
           <ul className="hidden items-center gap-10 font-body text-xs font-medium uppercase tracking-[0.18em] text-ink sm:flex">
-            {LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  data-cursor-hover
-                  className="relative transition-colors hover:text-hot-pink"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {LINKS.map((link) => {
+              const isActive = link.href === `#${active}`;
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    data-cursor-hover
+                    aria-current={isActive ? "true" : undefined}
+                    className={`relative transition-colors hover:text-hot-pink ${isActive ? "text-hot-pink" : ""}`}
+                  >
+                    {link.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active"
+                        className="absolute -bottom-1.5 left-0 h-[1.5px] w-full bg-hot-pink"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <button

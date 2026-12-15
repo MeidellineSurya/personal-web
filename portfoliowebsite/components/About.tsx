@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { animate, motion, useInView } from "framer-motion";
 import FadeIn from "./FadeIn";
 import aboutImg from "@/about-1.png";
 
@@ -11,6 +12,30 @@ const STATS = [
   { value: "692", label: "DewBetter tests in CI" },
   { value: "Full", label: "working rights in AU" },
 ];
+
+/** Counts whole-number stats up from 0 the first time they scroll into view. */
+function StatValue({ value }: { value: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const [shown, setShown] = useState(value);
+
+  useEffect(() => {
+    if (!inView || !/^\d+$/.test(value)) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const controls = animate(0, Number(value), {
+      duration: 1.4,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => setShown(String(Math.round(v))),
+    });
+    return () => controls.stop();
+  }, [inView, value]);
+
+  return (
+    <p ref={ref} className="font-display text-3xl font-medium leading-none text-ink sm:text-4xl">
+      {shown}
+    </p>
+  );
+}
 
 export default function About() {
   return (
@@ -27,8 +52,8 @@ export default function About() {
           <div>
             <FadeIn delay={0.1}>
               <p className="font-display text-3xl italic leading-[1.15] text-ink sm:text-4xl lg:text-[2.75rem]">
-                &ldquo;I build things that actually ship. Sometimes they even
-                work the first time.&rdquo;
+                &ldquo;I&apos;d rather ship one thing people use than ten
+                that only demo well.&rdquo;
               </p>
             </FadeIn>
 
@@ -76,9 +101,7 @@ export default function About() {
           <ul className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-y border-ink/10 py-7 sm:mt-20 lg:grid-cols-4">
             {STATS.map(({ value, label }) => (
               <li key={label}>
-                <p className="font-display text-3xl font-medium leading-none text-ink sm:text-4xl">
-                  {value}
-                </p>
+                <StatValue value={value} />
                 <p className="mt-2.5 font-body text-[10px] uppercase leading-snug tracking-[0.16em] text-balance text-ink/55 sm:text-[11px]">
                   {label}
                 </p>

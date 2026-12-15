@@ -46,6 +46,18 @@ body {
   }
 }
 
+/* Blinking text caret for the typed role line in the hero */
+@keyframes caret {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
 /* Subtle paper grain texture, applied via className="grain" on a section */
 .grain {
   position: relative;

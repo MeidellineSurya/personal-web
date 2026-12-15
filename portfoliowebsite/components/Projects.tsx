@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import FadeIn from "./FadeIn";
 import viraImg from "@/work-vira.jpg";
@@ -89,14 +90,46 @@ const MORE: Project[] = [
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
+/** Tilts the card toward the pointer and moves a soft glare with it. Desktop only; off with reduced motion. */
+function useTilt(max = 6) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    setEnabled(
+      matchMedia("(hover: hover) and (pointer: fine)").matches &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches,
+    );
+  }, []);
+
+  return {
+    ref,
+    onPointerMove: (e: React.PointerEvent<HTMLAnchorElement>) => {
+      const el = ref.current;
+      if (!enabled || !el) return;
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      el.style.transform = `perspective(1000px) rotateY(${(px - 0.5) * max * 2}deg) rotateX(${(0.5 - py) * max * 2}deg)`;
+      el.style.setProperty("--gx", `${px * 100}%`);
+      el.style.setProperty("--gy", `${py * 100}%`);
+    },
+    onPointerLeave: () => {
+      if (ref.current) ref.current.style.transform = "";
+    },
+  };
+}
+
 function FeaturedCard({ project, number }: { project: Featured; number: string }) {
+  const tilt = useTilt();
   return (
     <a
+      {...tilt}
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
       data-cursor-hover
-      className="group relative flex h-full flex-col overflow-hidden rounded-[4px] border-[1.5px] border-ink bg-warm-white p-3 transition-transform duration-300 ease-out hover:-translate-y-1.5"
+      className="group relative flex h-full flex-col overflow-hidden rounded-[4px] border-[1.5px] border-ink bg-warm-white p-3 transition-[transform,translate] duration-300 ease-out will-change-transform hover:-translate-y-1.5"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-cream">
         <Image
@@ -141,6 +174,14 @@ function FeaturedCard({ project, number }: { project: Featured; number: string }
         </span>
       </div>
 
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background:
+            "radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,0.32), transparent 55%)",
+        }}
+      />
       <span className="absolute bottom-0 left-0 h-[3px] w-full bg-hot-pink" />
     </a>
   );
