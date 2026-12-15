@@ -63,9 +63,8 @@ export default function About() {
                 University of Melbourne, building AI products and SaaS
                 platforms that people actually use. I founded VIRA and launched
                 it through the Enactus ENaccelerator, then stayed on to design
-                its curriculum and mentor 15 student founders. Before that, I
-                scoped a roadmap for a non-profit client with MTech Consulting
-                Club. eJPT certified, and generally happiest when I&apos;m
+                its curriculum and mentor 15 student founders. I also scoped a
+                roadmap for a non-profit client with MTech Consulting Club. eJPT certified, and generally happiest when I&apos;m
                 shipping something new.
               </p>
             </FadeIn>

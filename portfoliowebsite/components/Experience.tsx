@@ -13,7 +13,7 @@ type Entry = {
   links?: { label: string; href: string }[];
 };
 
-/** Most recent end date first. Lines come from the resume, from Mei, or from
+/** Most recent end date first (later start first on a tie). Lines come from the resume, from Mei, or from
  * the project's own GitHub README. */
 const ENTRIES: Entry[] = [
   {
@@ -60,6 +60,15 @@ const ENTRIES: Entry[] = [
     tags: ["Leadership", "Partnerships", "Events"],
   },
   {
+    when: "Mar 2026 – Jun 2026",
+    role: "NPO Project Consultant",
+    org: "MTech Consulting Club · University of Melbourne",
+    points: [
+      "Turned an ambiguous non-profit brief into a scoped report and a prioritised roadmap, and presented it to the client's executive team.",
+    ],
+    tags: ["Scoping", "Roadmapping"],
+  },
+  {
     when: "Aug 2025 – Jun 2026",
     role: "Student Founder, then Planner & Conductor",
     org: "Enactus Melbourne · ENaccelerator",
@@ -80,15 +89,6 @@ const ENTRIES: Entry[] = [
       "Worked toward and applied the skills from the eJPT (eLearnSecurity Junior Penetration Tester) certification.",
     ],
     tags: ["Burp Suite", "nmap", "Metasploit", "OWASP Top 10"],
-  },
-  {
-    when: "Mar 2025 – Jun 2025",
-    role: "NPO Project Consultant",
-    org: "MTech Consulting Club · University of Melbourne",
-    points: [
-      "Turned an ambiguous non-profit brief into a scoped report and a prioritised roadmap, and presented it to the client's executive team.",
-    ],
-    tags: ["Scoping", "Roadmapping"],
   },
 ];
 
